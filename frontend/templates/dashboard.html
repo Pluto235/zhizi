@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ config.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/proton.css') }}">
+</head>
+<body class="dashboard-page" data-refresh-seconds="{{ config.refresh_seconds }}">
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="eyebrow">Sophon Proton</div>
+      <h1>Sophon Monitoring Interface</h1>
+      <div class="subtitle">Observation active for shared GPU infrastructure.</div>
+    </div>
+    <div class="topbar-actions">
+      <div id="meta-text">正在加载...</div>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="ghost">退出 {{ current_user.id }}</button>
+      </form>
+    </div>
+  </header>
+
+  <div id="snapshot-status" class="status-banner hidden"></div>
+
+  <main class="dashboard-grid">
+    <section class="panel overview-panel">
+      <h2>总览区</h2>
+      <div class="stats" id="overview-stats"></div>
+    </section>
+
+    <section class="panel">
+      <h2>CPU 区</h2>
+      <div id="cpu-load" class="muted"></div>
+      <div id="cpu-cores" class="cpu-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>GPU 区</h2>
+      <div class="section-hint">一眼看出 4 张卡的占用、负载与归属。</div>
+      <div id="gpu-error" class="alert hidden"></div>
+      <div id="gpu-list" class="gpu-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>内存区</h2>
+      <div id="memory-summary"></div>
+      <div id="memory-users" class="rank-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>磁盘区</h2>
+      <div id="disk-list" class="disk-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>当前在线用户</h2>
+      <div id="online-users" class="user-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>当前有资源占用的用户</h2>
+      <div id="slurm-error" class="alert hidden"></div>
+      <div id="resource-users" class="user-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>活跃进程</h2>
+      <div id="top-processes" class="process-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>最近登录记录</h2>
+      <div id="recent-logins" class="log-list"></div>
+    </section>
+  </main>
+
+  <footer class="page-footer">Sophon is watching.</footer>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

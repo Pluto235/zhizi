@@ -1,0 +1,29 @@
+[Unit]
+Description=Sophon Proton Server Dashboard
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=server
+WorkingDirectory=/home/server/zhizi
+Environment=PROTON_HOST=0.0.0.0
+Environment=PROTON_PORT=8765
+Environment=PROTON_REFRESH_SECONDS=3
+Environment=PROTON_SNAPSHOT_CACHE_SECONDS=2
+Environment=PROTON_LOG_DIR=/home/server/zhizi/logs
+ExecStartPre=/usr/bin/test -x /home/server/zhizi/scripts/start_proton.sh
+ExecStartPre=/usr/bin/mkdir -p /home/server/zhizi/logs
+ExecStart=/home/server/zhizi/scripts/start_proton.sh
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=15
+KillSignal=SIGINT
+KillMode=mixed
+NoNewPrivileges=true
+SyslogIdentifier=proton
+
+[Install]
+WantedBy=multi-user.target

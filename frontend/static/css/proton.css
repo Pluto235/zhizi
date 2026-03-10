@@ -1,0 +1,471 @@
+:root {
+  --bg: #071018;
+  --bg-strong: #040b12;
+  --surface: rgba(11, 24, 35, 0.9);
+  --surface-strong: rgba(16, 31, 46, 0.96);
+  --surface-soft: rgba(20, 40, 58, 0.72);
+  --text: #e6f0f7;
+  --muted: #8da2b5;
+  --line: rgba(116, 154, 186, 0.22);
+  --line-strong: rgba(120, 190, 255, 0.34);
+  --accent: #63c9ff;
+  --accent-strong: #9fe7ff;
+  --good: #4fd7a6;
+  --warn: #ffb663;
+  --danger: #ff7a7a;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+  color: var(--text);
+  background:
+    linear-gradient(rgba(99, 201, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 201, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at top, rgba(99, 201, 255, 0.15), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(79, 215, 166, 0.08), transparent 24%),
+    linear-gradient(180deg, #09121c 0%, var(--bg) 48%, var(--bg-strong) 100%);
+  background-size: 36px 36px, 36px 36px, auto, auto, auto;
+}
+
+.login-page,
+.dashboard-page {
+  min-height: 100vh;
+}
+
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.login-card {
+  width: min(480px, 100%);
+  padding: 30px;
+  border-radius: 28px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 10px;
+}
+
+.subtitle,
+.section-hint,
+.muted {
+  color: var(--muted);
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+h2 {
+  margin-bottom: 8px;
+}
+
+.login-form,
+.topbar-actions {
+  display: grid;
+  gap: 14px;
+}
+
+.login-form label {
+  display: grid;
+  gap: 6px;
+}
+
+input,
+button {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  font: inherit;
+}
+
+input {
+  padding: 12px 14px;
+  background: rgba(8, 16, 24, 0.88);
+  color: var(--text);
+}
+
+button {
+  padding: 11px 16px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2a8fc0, #17506b);
+  color: white;
+  border: 1px solid rgba(99, 201, 255, 0.28);
+}
+
+button.ghost,
+.ghost-chip {
+  background: rgba(14, 28, 40, 0.82);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.alert {
+  background: rgba(255, 122, 122, 0.08);
+  border: 1px solid rgba(255, 122, 122, 0.22);
+  color: var(--danger);
+  padding: 12px 14px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+.hidden {
+  display: none;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  padding: 28px 24px 20px;
+}
+
+.brand-block {
+  max-width: 760px;
+}
+
+.status-banner {
+  margin: 0 24px 16px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 182, 99, 0.24);
+  background: rgba(255, 182, 99, 0.09);
+  color: var(--warn);
+}
+
+.status-banner.is-cache {
+  border-color: rgba(99, 201, 255, 0.22);
+  background: rgba(99, 201, 255, 0.08);
+  color: var(--accent-strong);
+}
+
+.dashboard-grid {
+  padding: 0 24px 24px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.page-footer {
+  padding: 0 24px 24px;
+  color: rgba(159, 231, 255, 0.5);
+  text-align: right;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.panel {
+  border-radius: 24px;
+  padding: 20px;
+  animation: rise 280ms ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(159, 231, 255, 0.06);
+  pointer-events: none;
+}
+
+.overview-panel {
+  grid-column: span 12;
+}
+
+.dashboard-grid > .panel:nth-child(2),
+.dashboard-grid > .panel:nth-child(3) {
+  grid-column: span 6;
+}
+
+.dashboard-grid > .panel:nth-child(n+4) {
+  grid-column: span 6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.stat-card,
+.gpu-card,
+.disk-card,
+.user-card,
+.log-card,
+.process-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  background: rgba(10, 18, 27, 0.58);
+}
+
+.stat-card {
+  min-height: 112px;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.cpu-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.cpu-socket {
+  border: 1px solid rgba(99, 201, 255, 0.16);
+  border-radius: 18px;
+  padding: 12px;
+  background: rgba(8, 18, 28, 0.74);
+}
+
+.cpu-socket-title,
+.section-mini-title {
+  margin-bottom: 10px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.cpu-socket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.cpu-core {
+  border-radius: 14px;
+  padding: 10px;
+  background: rgba(25, 49, 69, 0.38);
+  border: 1px solid rgba(99, 201, 255, 0.12);
+}
+
+.bar {
+  height: 10px;
+  background: rgba(99, 201, 255, 0.11);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.bar.compact {
+  height: 8px;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #3da8ff, #7ce0ff);
+}
+
+.gpu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.gpu-card {
+  padding: 16px;
+}
+
+.gpu-card.state-idle {
+  border-color: rgba(79, 215, 166, 0.18);
+}
+
+.gpu-card.state-compute {
+  border-color: rgba(99, 201, 255, 0.32);
+  box-shadow: inset 0 0 0 1px rgba(99, 201, 255, 0.08);
+}
+
+.gpu-card.state-memory-hold {
+  border-color: rgba(255, 182, 99, 0.3);
+}
+
+.gpu-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.gpu-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.gpu-state {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  text-align: right;
+}
+
+.gpu-state-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(99, 201, 255, 0.14);
+  color: var(--accent-strong);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gpu-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.metric-tile,
+.metric-inline {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(99, 201, 255, 0.1);
+  background: rgba(14, 28, 41, 0.76);
+}
+
+.metric-label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.metric-inline {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.gpu-owners,
+.disk-list,
+.user-list,
+.log-list,
+.rank-list,
+.process-list {
+  display: grid;
+  gap: 12px;
+}
+
+.gpu-owners {
+  margin-top: 14px;
+}
+
+.gpu-user-row,
+.gpu-user-empty {
+  border: 1px solid rgba(99, 201, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: rgba(7, 16, 25, 0.62);
+}
+
+.process-command {
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: "SFMono-Regular", "JetBrains Mono", monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chip {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  background: rgba(99, 201, 255, 0.1);
+  color: var(--accent-strong);
+  border: 1px solid rgba(99, 201, 255, 0.12);
+}
+
+.list-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid > .panel,
+  .dashboard-grid > .panel:nth-child(2),
+  .dashboard-grid > .panel:nth-child(3),
+  .dashboard-grid > .panel:nth-child(n+4) {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard-grid,
+  .topbar,
+  .status-banner,
+  .page-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .status-banner {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .gpu-list,
+  .gpu-summary {
+    grid-template-columns: 1fr;
+  }
+}
