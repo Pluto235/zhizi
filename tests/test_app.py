@@ -26,7 +26,10 @@ class AppTests(unittest.TestCase):
         response = self.client.get("/login")
 
         self.assertEqual(response.status_code, 200)
-        self.assertIn("Sophon Monitoring Interface", response.get_data(as_text=True))
+        body = response.get_data(as_text=True)
+        self.assertIn("Sophon Monitor", body)
+        self.assertIn("Sophon Proton", body)
+        self.assertNotIn("tagline", body)
 
     def test_dashboard_requires_authentication(self) -> None:
         response = self.client.get("/", follow_redirects=False)

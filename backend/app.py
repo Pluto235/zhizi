@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import os
+import random
 from collections import defaultdict, deque
 from dataclasses import dataclass
 from datetime import timedelta
@@ -21,6 +22,7 @@ from flask_login import (
 from werkzeug.exceptions import HTTPException
 
 from backend.auth.pam_auth import PamAuthenticator
+from backend.data.sophon_lines import SOPHON_LINES
 from backend.logging_utils import configure_logging
 from backend.services.dashboard import DashboardService
 
@@ -33,6 +35,7 @@ class ProtonConfig:
     refresh_seconds: int = int(os.getenv("PROTON_REFRESH_SECONDS", "3"))
     snapshot_cache_seconds: int = int(os.getenv("PROTON_SNAPSHOT_CACHE_SECONDS", "2"))
     title: str = "Sophon Proton"
+    pam_service: str = os.getenv("PROTON_PAM_SERVICE", "sshd")
     session_cookie_secure: bool = os.getenv("PROTON_SESSION_COOKIE_SECURE", "0") == "1"
     session_lifetime_minutes: int = int(os.getenv("PROTON_SESSION_LIFETIME_MINUTES", "720"))
     login_rate_limit_attempts: int = int(os.getenv("PROTON_LOGIN_RATE_LIMIT_ATTEMPTS", "8"))
@@ -80,7 +83,7 @@ def create_app(config: ProtonConfig | None = None) -> Flask:
     config = config or ProtonConfig()
     logger = configure_logging()
     service = DashboardService(cache_ttl_seconds=config.snapshot_cache_seconds)
-    authenticator = PamAuthenticator()
+    authenticator = PamAuthenticator(service=config.pam_service)
     attempt_limiter = LoginAttemptLimiter(
         max_attempts=config.login_rate_limit_attempts,
         window_seconds=config.login_rate_limit_window_seconds,
@@ -164,7 +167,12 @@ def create_app(config: ProtonConfig | None = None) -> Flask:
                 login_user(ProtonUser(authenticated.username, authenticated.full_name))
                 app.config["PROTON_LOGGER"].info("User %s logged in", authenticated.username)
                 return redirect(url_for("dashboard"))
-        return render_template("login.html", error=error, config=config)
+        return render_template(
+            "login.html",
+            error=error,
+            config=config,
+            tagline=random.choice(SOPHON_LINES),
+        )
 
     @app.route("/logout", methods=["POST"])
     @login_required
@@ -177,7 +185,12 @@ def create_app(config: ProtonConfig | None = None) -> Flask:
     @app.route("/")
     @login_required
     def dashboard():
-        return render_template("dashboard.html", config=config, current_user=current_user)
+        return render_template(
+            "dashboard.html",
+            config=config,
+            current_user=current_user,
+            tagline=random.choice(SOPHON_LINES),
+        )
 
     @app.route("/api/dashboard")
     @login_required
